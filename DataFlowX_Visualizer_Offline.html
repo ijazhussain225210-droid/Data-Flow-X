@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataFlowX | University of Layyah</title>
+<style>
+:root{--bg:#080e1d;--panel:#111d33;--panel2:#172743;--line:#2a4163;--txt:#edf5ff;--muted:#9aacc8;--cyan:#4de3e8;--blue:#7895ff;--green:#63e6aa;--gold:#ffd078;--red:#ff789d}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 12% 0%,#1b2e59 0,transparent 38%),radial-gradient(ellipse at 90% 25%,#123849 0,transparent 34%),var(--bg);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#7895ff22 1px,transparent 1px),linear-gradient(90deg,#7895ff22 1px,transparent 1px);background-size:42px 42px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4vw;background:#080e1dee;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1c}
+.brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#07111d;font-size:23px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 24px #4de3e855;transform:perspective(120px) rotateY(-12deg)}
+.brand h1{font-size:19px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.uni{display:flex;align-items:center;gap:9px;text-align:right}.uni img{width:50px;height:50px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}.uni b{display:block;font-size:12px;letter-spacing:.5px}.uni span{font-size:10px;color:var(--muted)}
+.hero{text-align:center;padding:37px 15px 22px;perspective:900px}.eyebrow{display:inline-block;color:var(--cyan);border:1px solid #4de3e855;background:#4de3e80d;border-radius:30px;padding:5px 13px;font-size:10px;letter-spacing:2px}
+.hero h2{font-size:clamp(38px,7vw,70px);line-height:1.05;letter-spacing:-2px;margin:13px 0;background:linear-gradient(100deg,#fff,#73e8ef 50%,#a8b7ff);background-clip:text;color:transparent;animation:float 5s ease-in-out infinite;transform:rotateX(7deg)}
+@keyframes float{50%{transform:translateY(-7px) rotateX(2deg)}}
+.hero p{margin:0 auto;color:var(--muted);max-width:700px;font-size:13px}.owner{font-size:12px;margin-top:12px}.owner b{color:var(--gold);letter-spacing:1px}
+.shell{max-width:1450px;margin:auto;padding:14px 3vw 45px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:16px}
+aside,.workspace{background:linear-gradient(145deg,#14213bee,#0e1729ee);border:1px solid var(--line);border-radius:18px;box-shadow:0 15px 45px #0004}
+aside{padding:14px;height:max-content;position:sticky;top:78px}aside h3{margin:3px 8px 12px;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.nav{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#bdcbe0;cursor:pointer;font-weight:650;margin:3px 0;transition:.2s}.nav span{width:22px;text-align:center;font-size:17px}.nav:hover,.nav.active{color:white;background:linear-gradient(90deg,#4de3e81b,#7895ff16);border-color:#4de3e855;transform:translateX(2px)}
+.tip{margin-top:14px;padding:12px;border:1px solid #4de3e833;background:#4de3e80c;border-radius:11px;color:var(--muted);font-size:11px}.tip b{color:var(--cyan)}
+.workspace{padding:20px;min-width:0}.heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.heading h2{margin:0;font-size:23px}.heading p{margin:4px 0 0;color:var(--muted);font-size:12px}.live{white-space:nowrap;color:var(--green);font-size:10px;border:1px solid #63e6aa55;background:#63e6aa12;border-radius:30px;padding:5px 9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}.stat,.panel{border:1px solid #293f60;background:#0c1628;border-radius:13px}.stat{padding:10px 13px}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.3px;text-transform:uppercase}.stat strong{font-size:20px}.panel{padding:15px;margin-top:12px}.panel h3{font-size:13px;margin:0 0 11px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.field{width:145px;max-width:100%;background:#080f1d;border:1px solid #344c6e;border-radius:8px;padding:9px 10px;color:white;outline:none}.field:focus{border-color:var(--cyan)}.btn{border:1px solid #3a547a;border-radius:8px;padding:9px 12px;background:#1a2a47;color:#e8f2ff;cursor:pointer;font-weight:650}.btn.primary{background:linear-gradient(120deg,var(--cyan),#8298ff);border:0;color:#07121d}.btn.warn{background:#3a2032;border-color:#75405a;color:#ffabc3}.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.visual{min-height:235px;border:1px dashed #344b6d;border-radius:11px;background:radial-gradient(ellipse at center,#1b2c4b66,transparent 75%);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px;overflow:auto}
+.cell{min-width:52px;min-height:48px;padding:8px 12px;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:11px;border:1px solid #7895ff;background:linear-gradient(145deg,#294875,#172b4a);box-shadow:0 8px 18px #0005,0 0 14px #7895ff22;color:#fff;font-weight:800;animation:pop .22s ease}.cell small{font-size:9px;color:#b9c9e2;font-weight:500}.cell.active{border-color:var(--gold);box-shadow:0 0 18px #ffd07877;background:linear-gradient(145deg,#70552b,#3b3150)}.arrow{font-size:22px;color:var(--cyan)}.empty{color:#91a5c4;font-size:13px;text-align:center;padding:30px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+.console{font:12px/1.7 ui-monospace,Consolas,monospace;color:#b7cbea;min-height:38px;overflow-wrap:anywhere}.console b{color:var(--green)}
+.tree-svg,.graph-svg{width:100%;height:330px;min-width:300px}.tree-svg line,.graph-svg line{stroke:#7895ff;stroke-width:2}.tree-svg circle,.graph-svg circle{fill:#203e69;stroke:#5ce1e8;stroke-width:2}.tree-svg text,.graph-svg text{fill:white;text-anchor:middle;dominant-baseline:middle;font-size:12px}
+.buckets{display:grid;gap:7px;width:min(100%,620px)}.bucket{display:grid;grid-template-columns:85px 1fr;gap:9px;align-items:center}.bucket label{color:var(--gold);font-size:11px}.bucket .items{display:flex;gap:6px;min-height:43px;align-items:center;border-bottom:1px solid #314563;padding:3px}
+.bars{height:190px;display:flex;align-items:end;gap:7px;width:100%;justify-content:center}.bar{flex:1;max-width:55px;min-width:12px;border-radius:7px 7px 2px 2px;background:linear-gradient(#4de3e8,#6379e8);position:relative;transition:height .2s}.bar.current{background:linear-gradient(#ffd078,#ff789d)}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:#d9e7ff}
+.traversal{color:var(--cyan);font:12px ui-monospace,monospace;margin-top:10px;overflow-wrap:anywhere}
+footer{text-align:center;color:#7084a4;font-size:10px;padding:0 12px 25px}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:12px}.navgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}aside{position:static}.nav{justify-content:center;font-size:11px;padding:8px 4px;gap:4px}.tip{display:none}.workspace{padding:14px}}
+@media(max-width:480px){header{padding:9px}.brand h1{font-size:15px}.uni img{width:40px;height:40px}.uni b{font-size:9px;max-width:100px}.uni span{display:none}.hero{padding-top:27px}.heading{display:block}.live{display:inline-block;margin-top:8px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:8px}.stat strong{font-size:16px}.field{width:100%;flex:1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="brandmark">D</div><div><h1>DATAFLOWX</h1><small>Data Structure Visualizer</small></div></div>
+ <div class="uni"><div><b>UNIVERSITY OF LAYYAH</b><span>Learning • Logic • Innovation</span></div><img src="data:image/webp;base64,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" alt="University of Layyah logo"></div>
+</header>
+<section class="hero"><span class="eyebrow">EXPLORE · BUILD · UNDERSTAND</span><h2>DATAFLOWX</h2><p>An interactive visual laboratory to learn, create and understand data structures and algorithms.</p><div class="owner">PROJECT OWNER <b>RAQIB HUSSAIN</b></div></section>
+<main class="shell">
+<aside><h3>Explore structures</h3><div class="navgrid">
+<button class="nav active" data-view="array"><span>▦</span>Array</button>
+<button class="nav" data-view="linked"><span>↔</span>Linked List</button>
+<button class="nav" data-view="stack"><span>▤</span>Stack</button>
+<button class="nav" data-view="queue"><span>⇥</span>Queue</button>
+<button class="nav" data-view="tree"><span>⑂</span>Binary Tree</button>
+<button class="nav" data-view="graph"><span>⌘</span>Graph</button>
+<button class="nav" data-view="hash"><span>#</span>Hash Table</button>
+<button class="nav" data-view="sort"><span>↕</span>Sorting</button>
+<button class="nav" data-view="search"><span>⌕</span>Searching</button>
+</div><div class="tip"><b>QUICK TIP</b><br>Choose a data structure, enter values and use the controls to see each operation visually.</div></aside>
+<section class="workspace">
+ <div class="heading"><div><h2 id="title">Array Visualizer</h2><p id="description">Insert, delete and access values by index.</p></div><span class="live">● LIVE INTERACTIVE</span></div>
+ <div class="stats"><div class="stat"><small>Elements / Vertices</small><strong id="count">5</strong></div><div class="stat"><small>Current module</small><strong id="module">Array</strong></div><div class="stat"><small>Last operation</small><strong id="last" style="font-size:13px">Ready</strong></div></div>
+ <section class="panel"><h3>Operations</h3><div id="controls" class="controls"></div></section>
+ <section class="panel"><h3 id="visualTitle">Live visualization</h3><div id="visual" class="visual"></div><div id="extra" class="traversal"></div></section>
+ <section class="panel"><h3>Operation console</h3><div id="console" class="console"><b>System:</b> DataFlowX is ready. Select a module to begin.</div></section>
+</section>
+</main>
+<footer>DATAFLOWX · UNIVERSITY OF LAYYAH · PROJECT OWNER: RAQIB HUSSAIN</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={
+ array:[12,25,8,41,16],
+ linked:[12,25,8,41,16],
+ stack:[12,25,8],
+ queue:[12,25,8],
+ tree:[40,20,60,10,30,50,70],
+ graph:{nodes:[1,2,3,4,5],edges:[[1,2],[1,3],[2,4],[3,4],[4,5]]},
+ hash:[[],[],[],[],[],[],[]],
+ sort:[48,17,63,29,85,12,54],
+ search:[12,25,8,41,16]
+};
+let view="array", sortBusy=false, sortToken=0;
+const names={array:"Array",linked:"Linked List",stack:"Stack",queue:"Queue",tree:"Binary Search Tree",graph:"Graph",hash:"Hash Table",sort:"Sorting",search:"Searching"};
+const desc={array:"Insert, delete and access values by index.",linked:"Singly linked list: insert at head or tail, delete and search nodes.",stack:"Last-In, First-Out (LIFO): push, pop and peek.",queue:"First-In, First-Out (FIFO): enqueue at rear and dequeue from front.",tree:"Binary Search Tree: insert, delete, search and traverse in order.",graph:"Undirected graph: add vertices and edges, then run BFS or DFS.",hash:"Hash table with separate chaining for collision handling.",sort:"Animate Bubble Sort, Selection Sort or Insertion Sort step by step.",search:"Search values using Linear Search or Binary Search on sorted data."};
+function say(message){$("console").innerHTML="<b>System:</b> "+esc(message);$("last").textContent=message.split(" ")[0].slice(0,12)}
+function valInput(id="value"){return $(id)?.value.trim()??""}
+function numberValue(raw){if(raw==="")return null;const n=Number(raw);return Number.isFinite(n)?n:raw}
+function count(){return view==="graph"?state.graph.nodes.length:view==="hash"?state.hash.reduce((n,b)=>n+b.length,0):state[view].length}
+function cell(value,sub="",active=false){return `<div class="cell ${active?"active":""}">${esc(value)}${sub?`<small>${esc(sub)}</small>`:""}</div>`}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function makeField(id,placeholder="Value",type="text"){return `<input class="field" id="${id}" type="${type}" placeholder="${placeholder}" autocomplete="off">`}
+function button(id,label,kind=""){return `<button class="btn ${kind}" id="${id}" type="button">${label}</button>`}
+function controls(html){$("controls").innerHTML=html}
+function renderArray(key){const a=state[key];return a.length?a.map((v,i)=>cell(v,"index "+i)).join(""):empty("No values yet. Insert a value to begin.")}
+function buildTree(){let root=null;function add(v){if(!root){root={v,left:null,right:null};return}let n=root;while(true){if(v===n.v)return;if(v<n.v){if(!n.left){n.left={v,left:null,right:null};return}n=n.left}else{if(!n.right){n.right={v,left:null,right:null};return}n=n.right}}}state.tree.forEach(add);return root}
+function treeSVG(){const root=buildTree();if(!root)return empty("Tree is empty. Insert a number.");let nodes=[],edges=[];function layout(n,depth,x1,x2,parent){if(!n)return;let x=(x1+x2)/2,y=35+depth*78;nodes.push({v:n.v,x,y});if(parent)edges.push({x1:parent.x,y1:parent.y,x2:x,y2:y});let p={x,y};layout(n.left,depth+1,x1,x,p);layout(n.right,depth+1,x,x2,p)}layout(root,0,5,95,null);return `<svg class="tree-svg" viewBox="0 0 100 330" preserveAspectRatio="xMidYMid meet">${edges.map(e=>`<line x1="${e.x1}" y1="${e.y1+12}" x2="${e.x2}" y2="${e.y2-12}"/>`).join("")}${nodes.map(n=>`<circle cx="${n.x}" cy="${n.y}" r="12"/><text x="${n.x}" y="${n.y}">${n.v}</text>`).join("")}</svg>`}
+function graphSVG(){let g=state.graph;if(!g.nodes.length)return empty("Graph is empty. Add a vertex.");let pos={};let cx=50,cy=50,rx=37,ry=35;g.nodes.forEach((n,i)=>{let angle=-Math.PI/2+i*2*Math.PI/Math.max(g.nodes.length,1);pos[n]=[cx+rx*Math.cos(angle),cy+ry*Math.sin(angle)]});return `<svg class="graph-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">${g.edges.map(([a,b])=>pos[a]&&pos[b]?`<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}"/>`:"").join("")}${g.nodes.map(n=>`<circle cx="${pos[n][0]}" cy="${pos[n][1]}" r="5.5"/><text x="${pos[n][0]}" y="${pos[n][1]}">${esc(n)}</text>`).join("")}</svg>`}
+function renderHash(){return `<div class="buckets">${state.hash.map((b,i)=>`<div class="bucket"><label>Bucket ${i}</label><div class="items">${b.length?b.map(v=>cell(v)).join(""):'<small style="color:#7186a7">empty</small>'}</div></div>`).join("")}</div>`}
+function renderSort(){let a=state.sort,max=Math.max(...a,1);return a.length?`<div class="bars">${a.map((v,i)=>`<div class="bar" data-bar="${i}" style="height:${Math.max(8,v/max*165)}px"><span>${v}</span></div>`).join("")}</div>`:empty("Add numbers to sort.")}
+function render(){
+ $("count").textContent=count();$("module").textContent=names[view];
+ let v=$("visual"),extra=$("extra");extra.textContent="";
+ if(view==="array")v.innerHTML=renderArray("array");
+ if(view==="linked"){let a=state.linked;v.innerHTML=a.length?`<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center"><b style="color:var(--gold)">HEAD</b>${a.map((x,i)=>cell(x,"node "+(i+1))+(i<a.length-1?'<span class="arrow">→</span>':'')).join("")}<span style="color:var(--green)">NULL</span></div>`:empty("Linked list is empty.")}
+ if(view==="stack"){let a=state.stack;v.innerHTML=a.length?`<div style="display:flex;flex-direction:column-reverse;align-items:center;gap:7px">${a.map((x,i)=>cell(x,i===a.length-1?"TOP":"")).join("")}<b style="color:var(--gold)">↑ TOP</b></div>`:empty("Stack is empty. Push a value.")}
+ if(view==="queue"){let a=state.queue;v.innerHTML=a.length?`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center"><b style="color:var(--gold)">FRONT</b>${a.map((x,i)=>cell(x,i===0?"DEQUEUE NEXT":"")+(i<a.length-1?'<span class="arrow">←</span>':'')).join("")}<b style="color:var(--green)">REAR</b></div>`:empty("Queue is empty. Enqueue a value.")}
+ if(view==="tree"){v.innerHTML=treeSVG();extra.textContent="BST rule: values smaller than a node go left; larger values go right."}
+ if(view==="graph"){v.innerHTML=graphSVG();extra.textContent="Vertices: "+state.graph.nodes.join(", ")+" | Edges: "+state.graph.edges.map(e=>e.join("—")).join(", ")}
+ if(view==="hash")v.innerHTML=renderHash();
+ if(view==="sort")v.innerHTML=renderSort();
+ if(view==="search")v.innerHTML=renderArray("search");
+}
+function setControls(){let c="";
+ if(view==="array")c=makeField("value","Value")+makeField("index","Index","number")+button("insert","Insert at index","primary")+button("push","Add to end")+button("delete","Delete at index","warn")+makeField("target","Search value")+button("find","Search");
+ if(view==="linked")c=makeField("value","Value")+button("head","Insert at head","primary")+button("tail","Insert at tail")+makeField("target","Value to delete")+button("delval","Delete value","warn")+makeField("findval","Search value")+button("find","Search");
+ if(view==="stack")c=makeField("value","Value")+button("push","Push","primary")+button("pop","Pop","warn")+button("peek","Peek top");
+ if(view==="queue")c=makeField("value","Value")+button("enqueue","Enqueue","primary")+button("dequeue","Dequeue","warn")+button("front","View front");
+ if(view==="tree")c=makeField("value","Number","number")+button("insert","Insert node","primary")+button("delete","Delete node","warn")+button("find","Search node")+button("inorder","Inorder")+button("preorder","Preorder")+button("postorder","Postorder");
+ if(view==="graph")c=makeField("vertex","New vertex","number")+button("addvertex","Add vertex","primary")+makeField("from","From vertex","number")+makeField("to","To vertex","number")+button("addedge","Add edge")+makeField("start","Start vertex","number")+button("bfs","Run BFS")+button("dfs","Run DFS");
+ if(view==="hash")c=makeField("value","Key / value")+button("insert","Insert key","primary")+makeField("target","Key to find/delete")+button("find","Search key")+button("delete","Delete key","warn");
+ if(view==="sort")c=`<select class="field" id="algorithm"><option value="bubble">Bubble Sort</option><option value="selection">Selection Sort</option><option value="insertion">Insertion Sort</option></select>`+button("startsort","Start animation","primary")+button("stopSort","Stop")+button("shuffle","Shuffle");
+ if(view==="search")c=makeField("target","Target value")+button("linear","Linear search","primary")+button("binary","Binary search")+button("sortSearch","Sort values first");
+ c+=button("reset","Reset module");
+ controls(c);
+}
+function resetModule(){if(view==="array")state.array=[12,25,8,41,16];if(view==="linked")state.linked=[12,25,8,41,16];if(view==="stack")state.stack=[12,25,8];if(view==="queue")state.queue=[12,25,8];if(view==="tree")state.tree=[40,20,60,10,30,50,70];if(view==="graph")state.graph={nodes:[1,2,3,4,5],edges:[[1,2],[1,3],[2,4],[3,4],[4,5]]};if(view==="hash")state.hash=[[],[],[],[],[],[],[]];if(view==="sort")state.sort=[48,17,63,29,85,12,54];if(view==="search")state.search=[12,25,8,41,16];render();say(names[view]+" reset to default values.")}
+function bstFind(v){let n=buildTree();while(n){if(v===n.v)return true;n=v<n.v?n.left:n.right}return false}
+function bstDelete(v){let root=buildTree();function del(n,x){if(!n)return null;if(x<n.v)n.left=del(n.left,x);else if(x>n.v)n.right=del(n.right,x);else{if(!n.left)return n.right;if(!n.right)return n.left;let s=n.right;while(s.left)s=s.left;n.v=s.v;n.right=del(n.right,s.v)}return n}root=del(root,v);let out=[];function walk(n){if(!n)return;walk(n.left);out.push(n.v);walk(n.right)}walk(root);state.tree=out}
+function traversal(type){let n=buildTree(),out=[];function go(x){if(!x)return;if(type==="preorder")out.push(x.v);go(x.left);if(type==="inorder")out.push(x.v);go(x.right);if(type==="postorder")out.push(x.v)}go(n);extraText(type.toUpperCase()+" traversal: "+out.join(" → "));}
+function extraText(t){$("extra").textContent=t}
+function hashIndex(v){let s=String(v),sum=0;for(let i=0;i<s.length;i++)sum=(sum+s.charCodeAt(i))%state.hash.length;return sum}
+function hashFind(v){return state.hash[hashIndex(v)].findIndex(x=>String(x)===String(v))}
+function graphWalk(start,mode){let g=state.graph;if(!g.nodes.includes(start)){say("Start vertex does not exist.");return}let seen=new Set([start]),order=[],q=[start];while(q.length){let n=mode==="bfs"?q.shift():q.pop();order.push(n);let next=g.edges.filter(e=>e.includes(n)).map(e=>e[0]===n?e[1]:e[0]);next.forEach(x=>{if(!seen.has(x)){seen.add(x);q.push(x)}})}say(mode.toUpperCase()+" from "+start+": "+order.join(" → "));extraText(mode.toUpperCase()+" traversal: "+order.join(" → "))}
+function bind(id,fn){$(id)?.addEventListener("click",fn)}
+function readNum(id){let s=valInput(id);if(s==="")return null;let n=Number(s);return Number.isFinite(n)?n:null}
+function act(id,fn){bind(id,()=>{try{fn()}catch(e){console.error(e);say("An operation error occurred. Please check the entered value.")}})}
+function handleAction(id){
+ const a=state[view],raw=valInput("value"),value=numberValue(raw);
+ if(id==="reset"){resetModule();return}
+ if(view==="array"){
+  if(id==="insert"){let ix=readNum("index");if(value===null){say("Enter a value.");return}if(ix===null)ix=a.length;if(ix<0||ix>a.length||!Number.isInteger(ix)){say("Index must be between 0 and "+a.length+".");return}a.splice(ix,0,value);render();say("Inserted "+value+" at index "+ix)}
+  if(id==="push"){if(value===null){say("Enter a value.");return}a.push(value);render();say("Added "+value+" to the end.")}
+  if(id==="delete"){let ix=readNum("index");if(ix===null||!Number.isInteger(ix)||ix<0||ix>=a.length){say("Enter a valid existing index.");return}let x=a.splice(ix,1)[0];render();say("Deleted "+x+" from index "+ix)}
+  if(id==="find"){let t=valInput("target"),i=a.findIndex(x=>String(x)===t);say(i<0?"Value not found.":"Found "+t+" at index "+i)}
+ }
+ if(view==="linked"){
+  if(id==="head"||id==="tail"){if(value===null){say("Enter a value.");return}id==="head"?a.unshift(value):a.push(value);render();say("Inserted "+value+" at "+(id==="head"?"head.":"tail."))}
+  if(id==="delval"){let t=valInput("target"),i=a.findIndex(x=>String(x)===t);if(i<0){say("Value not found in linked list.");return}a.splice(i,1);render();say("Deleted first node containing "+t+".")}
+  if(id==="find"){let t=valInput("findval"),i=a.findIndex(x=>String(x)===t);say(i<0?"Value not found.":"Found "+t+" at node "+(i+1)+".")}
+ }
+ if(view==="stack"){
+  if(id==="push"){if(value===null){say("Enter a value to push.");return}a.push(value);render();say("Pushed "+value+" onto the stack.")}
+  if(id==="pop"){if(!a.length){say("Stack underflow: stack is empty.");return}let x=a.pop();render();say("Popped "+x+" from the top.")}
+  if(id==="peek"){say(a.length?"Top element is "+a[a.length-1]+".":"Stack is empty.")}
+ }
+ if(view==="queue"){
+  if(id==="enqueue"){if(value===null){say("Enter a value to enqueue.");return}a.push(value);render();say("Enqueued "+value+" at the rear.")}
+  if(id==="dequeue"){if(!a.length){say("Queue underflow: queue is empty.");return}let x=a.shift();render();say("Dequeued "+x+" from the front.")}
+  if(id==="front"){say(a.length?"Front element is "+a[0]+".":"Queue is empty.")}
+ }
+ if(view==="tree"){
+  let n=readNum("value");
+  if(id==="insert"){if(n===null){say("Enter a valid number.");return}if(bstFind(n)){say("Duplicate values are not inserted in this BST.");return}state.tree.push(n);render();say("Inserted "+n+" into the Binary Search Tree.")}
+  if(id==="delete"){if(n===null||!bstFind(n)){say("Enter a value that exists in the tree.");return}bstDelete(n);render();say("Deleted "+n+" from the Binary Search Tree.")}
+  if(id==="find"){if(n===null){say("Enter a number to search.");return}say(bstFind(n)?"Found "+n+" in the tree.":"Value "+n+" not found.")}
+  if(["inorder","preorder","postorder"].includes(id))traversal(id);
+ }
+ if(view==="graph"){
+  if(id==="addvertex"){let n=readNum("vertex");if(n===null){say("Enter a numeric vertex label.");return}if(state.graph.nodes.includes(n)){say("That vertex already exists.");return}state.graph.nodes.push(n);render();say("Added vertex "+n+".")}
+  if(id==="addedge"){let x=readNum("from"),y=readNum("to");if(x===null||y===null||x===y||!state.graph.nodes.includes(x)||!state.graph.nodes.includes(y)){say("Choose two different existing vertices.");return}if(state.graph.edges.some(e=>e.includes(x)&&e.includes(y))){say("That edge already exists.");return}state.graph.edges.push([x,y]);render();say("Added undirected edge "+x+" — "+y+".")}
+  if(id==="bfs"||id==="dfs"){let n=readNum("start");if(n===null){say("Enter a start vertex.");return}graphWalk(n,id)}
+ }
+ if(view==="hash"){
+  if(id==="insert"){if(value===null){say("Enter a key or value.");return}let b=state.hash[hashIndex(value)];if(b.some(x=>String(x)===String(value))){say("This key already exists.");return}b.push(value);render();say("Inserted "+value+" into bucket "+hashIndex(value)+".")}
+  if(id==="find"||id==="delete"){let t=valInput("target");if(!t){say("Enter a key first.");return}let b=state.hash[hashIndex(t)],i=hashFind(t);if(id==="find")say(i<0?"Key not found.":"Key "+t+" found in bucket "+hashIndex(t)+".");else if(i<0)say("Key not found; nothing deleted.");else{b.splice(i,1);render();say("Deleted key "+t+" from the hash table.")}}
+ }
+ if(view==="search"){
+  if(id==="sortSearch"){a.sort((x,y)=>Number(x)-Number(y));render();say("Values sorted in ascending order. Binary search is now ready.")}
+  if(id==="linear"||id==="binary"){let t=valInput("target");if(!t){say("Enter a target value.");return}let ix=-1;if(id==="linear")ix=a.findIndex(x=>String(x)===t);else{let sorted=[...a].sort((x,y)=>Number(x)-Number(y));if(sorted.some(x=>String(x)===t)){let lo=0,hi=sorted.length-1;while(lo<=hi){let mid=Math.floor((lo+hi)/2);if(String(sorted[mid])===t){ix=mid;break}if(Number(sorted[mid])<Number(t))lo=mid+1;else hi=mid-1}}if(ix>=0)extraText("Binary search locates "+t+" in the sorted list at index "+ix+".")}say(ix<0?"Target "+t+" not found.":(id==="linear"?"Linear search":"Binary search")+" found "+t+(id==="linear"?" at original index ":" in sorted order at index ")+ix+".")}
+ }
+}
+function sortAnimation(){if(sortBusy)return;let method=$("algorithm").value,arr=[...state.sort],token=++sortToken;sortBusy=true;let i=0,j=0,min=0;const delay=380;function paint(active=-1){$("visual").innerHTML=arr.map((v,k)=>`<div class="bar ${k===active?"current":""}" style="height:${Math.max(8,v/Math.max(...arr,1)*165)}px"><span>${v}</span></div>`).join("")}
+ function step(){if(token!==sortToken)return;let done=false;
+  if(method==="bubble"){if(i>=arr.length-1)done=true;else{if(j>=arr.length-i-1){i++;j=0}else{if(arr[j]>arr[j+1])[arr[j],arr[j+1]]=[arr[j+1],arr[j]];paint(j+1);j++}}}
+  else if(method==="selection"){if(i>=arr.length-1)done=true;else{if(j===0)min=i;if(j<arr.length){if(arr[j]<arr[min])min=j;j++;paint(min)}else{[arr[i],arr[min]]=[arr[min],arr[i]];i++;j=i;paint(i)}}}
+  else{if(i>=arr.length)done=true;else{if(j<=0){i++;j=i}else{if(arr[j-1]>arr[j])[arr[j-1],arr[j]]=[arr[j],arr[j-1]];j--;paint(j)}}}
+  if(done){state.sort=arr;render();sortBusy=false;say(method+" sort completed successfully.");return}
+  setTimeout(step,delay);
+ }say("Running "+method+" sort animation...");step()}
+function openView(next){if(sortBusy){sortToken++;sortBusy=false}view=next;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("title").textContent=names[view]+" Visualizer";$("description").textContent=desc[view];$("visualTitle").textContent=view==="sort"?"Animated sorting bars":view==="graph"?"Graph vertices and edges":view==="tree"?"Binary Search Tree structure":"Live visualization";setControls();render();say(names[view]+" module ready.")}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.view)));
+$("controls").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.id==="startsort"){sortAnimation();return}if(b.id==="stopSort"){sortToken++;sortBusy=false;say("Sorting animation stopped.");return}if(b.id==="shuffle"){state.sort.sort(()=>Math.random()-.5);render();say("Sorting values shuffled.");return}handleAction(b.id)});
+$("controls").addEventListener("keydown",e=>{if(e.key==="Enter"){let first=$("controls").querySelector("button");if(first)first.click()}});
+openView("array");
+</script>
+</body>
+</html>
